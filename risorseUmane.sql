@@ -266,12 +266,16 @@ ORDER BY n_impiegati;
 SELECT d.department_name, MAX(e.salary) as "salario_maggiore", MIN(e.salary) as "salario_minore "
 FROM departments d, employees e
 WHERE d.ID = e.IDdepartments
-GROUP BY d.ID
+GROUP BY d.ID -- per ogni departimento 
 ORDER BY salario_maggiore DESC
 LIMIT 1;
 
 
 -- 5. mostrare per ogni department, la somma e la media (arrotondata a 2 cifre) dei salari pagati
+SELECT d.department_name, SUM(e.salary) as "Somma_salari", ROUND(AVG(e.salary),2) as "media"
+FROM departments d, employees e
+WHERE d.ID = e.IDdepartments
+GROUP BY d.ID;
 -- 6. mostrare per ogni manager (basta id) che ne ha più di 4, il numero ordinato decrescente dei 
 -- suoi sottoposti
 -- 7. mostrare i dipartimenti (basta id) che hanno la somma dei salari compresa tra 20000 e 30000 
