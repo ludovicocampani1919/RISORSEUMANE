@@ -262,6 +262,15 @@ HAVING n_impiegati > 5
 ORDER BY n_impiegati;
 
 -- 4. mostrare per ogni department, il massimo e il minimo dei salari pagati
+
+SELECT d.department_name, MAX(e.salary) as "salario_maggiore", MIN(e.salary) as "salario_minore "
+FROM departments d, employees e
+WHERE d.ID = e.IDdepartments
+GROUP BY d.ID
+ORDER BY salario_maggiore DESC
+LIMIT 1;
+
+
 -- 5. mostrare per ogni department, la somma e la media (arrotondata a 2 cifre) dei salari pagati
 -- 6. mostrare per ogni manager (basta id) che ne ha più di 4, il numero ordinato decrescente dei 
 -- suoi sottoposti
