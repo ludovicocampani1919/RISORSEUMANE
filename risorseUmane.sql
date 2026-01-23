@@ -278,6 +278,11 @@ WHERE d.ID = e.IDdepartments
 GROUP BY d.ID;
 -- 6. mostrare per ogni manager (basta id) che ne ha più di 4, il numero ordinato decrescente dei 
 -- suoi sottoposti
+SELECT m.IDmanager, COUNT(*) AS "SottoPosti"
+FROM employees e, employees m
+WHERE e.ID = e.IDmanager
+GROUP BY m.IDmanager
+HAVING SottoPosti > 4; 
 -- 7. mostrare i dipartimenti (basta id) che hanno la somma dei salari compresa tra 20000 e 30000 
 -- euro, ordinati in modo crescente
 -- 8. mostrare i dipartimenti che hanno la media dei salari compresa tra 5000 e 7000 euro, ordinati 
